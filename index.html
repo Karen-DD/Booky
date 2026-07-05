@@ -8,104 +8,141 @@
 </head>
 <body class="bg-[#F8F7FA] font-sans min-h-screen pb-12 text-slate-700">
 
-    <!-- NAVBAR (Morado Pastel) -->
-    <nav class="bg-[#E8DEF8] text-[#4F378B] p-4 shadow-sm mb-8 border-b border-[#D0BCFF]">
-        <div class="container mx-auto flex justify-between items-center">
-            <h1 class="text-2xl font-bold flex items-center gap-2">✨ <span>📚</span> Sistema de Biblioteca Escolar</h1>
-            <button onclick="abrirModal()" class="bg-[#D0BCFF] hover:bg-[#E8DEF8] text-[#381E72] font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm border border-[#9A82DB] flex items-center gap-2">
-                📊 Panel de Control
+    <!-- ================= PANTALLA DE LOGUEO (GOOGLE) ================= -->
+    <div id="login-screen" class="fixed inset-0 flex items-center justify-center bg-[#FAF9FC] z-50 transition-all duration-500">
+        <div class="bg-white p-8 rounded-3xl shadow-md border border-[#E8DEF8] border-t-8 border-t-[#D0BCFF] max-w-sm w-full text-center mx-4">
+            <span class="text-5xl block mb-4">✨📚</span>
+            <h2 class="text-2xl font-bold text-[#381E72] mb-2">Biblioteca Escolar</h2>
+            <p class="text-sm text-slate-500 mb-8">Ingresa con tu cuenta institucional o de Google para gestionar el sistema.</p>
+            
+            <button id="btn-login-google" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-[#FAF9FC] text-slate-700 font-semibold py-3 px-4 border border-[#D0BCFF] rounded-xl shadow-sm transition-all transform hover:-translate-y-0.5">
+                <!-- Icono de Google SVG -->
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Continuar con Google
             </button>
-        </div>
-    </nav>
-
-    <!-- CONTENIDO PRINCIPAL: FORMULARIOS -->
-    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl">
-        
-        <!-- FORMULARIO: GESTIÓN DE LIBROS -->
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#E8DEF8] border-t-8 border-t-[#D0BCFF]">
-            <h2 class="text-xl font-bold mb-4 text-[#381E72]" id="titulo-form-libro">Registrar Libro</h2>
-            <form id="form-libro" class="space-y-4" onsubmit="guardarLibro(event)">
-                <input type="hidden" id="libro-id">
-                <div>
-                    <label class="block text-sm font-medium text-slate-500 mb-1">Título del Libro</label>
-                    <input type="text" id="libro-titulo" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-500 mb-1">ISBN</label>
-                    <input type="text" id="libro-isbn" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-500 mb-1">Autor</label>
-                    <input type="text" id="libro-autor" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-500 mb-1">Cantidad Disponible</label>
-                    <input type="number" id="libro-cantidad" min="0" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
-                </div>
-                <div class="flex gap-2 pt-2">
-                    <button type="submit" class="w-full bg-[#D0BCFF] hover:bg-[#E8DEF8] text-[#381E72] p-2.5 rounded-xl font-semibold transition-colors border border-[#9A82DB]">Guardar Libro</button>
-                    <button type="button" onclick="resetFormLibro()" class="bg-[#F1EEF4] hover:bg-[#E6E1E9] text-slate-600 p-2.5 rounded-xl transition-colors">Cancelar</button>
-                </div>
-            </form>
-        </div>
-
-        <!-- FORMULARIO: GESTIÓN DE PRÉSTAMOS -->
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#E8DEF8] border-t-8 border-t-[#E8DEF8]">
-            <h2 class="text-xl font-bold mb-4 text-[#4F378B]" id="titulo-form-prestamo">Registrar Préstamo</h2>
-            <form id="form-prestamo" class="space-y-4" onsubmit="guardarPrestamo(event)">
-                <input type="hidden" id="prestamo-id">
-                <div>
-                    <label class="block text-sm font-medium text-slate-500 mb-1">Seleccionar Libro</label>
-                    <select id="prestamo-libro" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]"></select>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-500 mb-1">Nombre del Estudiante</label>
-                    <input type="text" id="estudiante-nombre" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-500 mb-1">Documento de Identidad</label>
-                    <input type="text" id="estudiante-documento" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-medium text-slate-500 mb-1">Correo Electrónico</label>
-                        <input type="email" id="estudiante-correo" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]" placeholder="ejemplo@correo.com">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-500 mb-1">Número de Celular</label>
-                        <input type="tel" id="estudiante-celular" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]" placeholder="3001234567">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-500 mb-1">Fecha de Préstamo</label>
-                    <input type="date" id="fecha-prestamo" required onchange="calcularFechaMaxima()" class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-500 mb-1">Fecha Devolución Máxima (15 días)</label>
-                    <input type="date" id="fecha-maxima" readonly class="w-full p-2.5 border bg-[#F1EEF4] text-slate-400 rounded-xl cursor-not-allowed">
-                </div>
-                <div class="flex gap-2 pt-2">
-                    <button type="submit" class="w-full bg-[#E8DEF8] hover:bg-[#D0BCFF] text-[#381E72] p-2.5 rounded-xl font-semibold transition-colors border border-[#C6B3EC]">Confirmar Préstamo</button>
-                    <button type="button" onclick="resetFormPrestamo()" class="bg-[#F1EEF4] hover:bg-[#E6E1E9] text-slate-600 p-2.5 rounded-xl transition-colors">Cancelar</button>
-                </div>
-            </form>
         </div>
     </div>
 
 
-    <!-- ================= VENTANA MODAL (PANEL DE CONTROL PASTEL) ================= -->
+    <!-- ================= CONTENIDO DE LA APLICACIÓN (Oculto por defecto) ================= -->
+    <div id="app-content" class="hidden">
+        <!-- NAVBAR (Morado Pastel) -->
+        <nav class="bg-[#E8DEF8] text-[#4F378B] p-4 shadow-sm mb-8 border-b border-[#D0BCFF]">
+            <div class="container mx-auto flex justify-between items-center flex-wrap gap-4">
+                <h1 class="text-2xl font-bold flex items-center gap-2">✨ <span>📚</span> Sistema de Biblioteca Escolar</h1>
+                
+                <div class="flex items-center gap-3">
+                    <!-- Información de usuario autenticado -->
+                    <div class="hidden sm:flex items-center gap-2 text-sm bg-white bg-opacity-50 px-3 py-1.5 rounded-xl border border-[#D0BCFF]">
+                        <img id="user-photo" src="" alt="Avatar" class="w-6 h-6 rounded-full hidden">
+                        <span id="user-name" class="font-medium">...</span>
+                    </div>
+
+                    <button id="btn-abrir-modal" class="bg-[#D0BCFF] hover:bg-[#E8DEF8] text-[#381E72] font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm border border-[#9A82DB] flex items-center gap-2">
+                        📊 Panel de Control
+                    </button>
+
+                    <button id="btn-logout" class="bg-[#FFDAD7] hover:bg-[#FFB4AB] text-[#410002] font-semibold px-4 py-2.5 rounded-xl transition-all shadow-sm border border-[#FFB4AB] text-sm flex items-center gap-1">
+                        🚪 Salir
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL: FORMULARIOS -->
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl">
+            
+            <!-- FORMULARIO: GESTIÓN DE LIBROS -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#E8DEF8] border-t-8 border-t-[#D0BCFF]">
+                <h2 class="text-xl font-bold mb-4 text-[#381E72]" id="titulo-form-libro">Registrar Libro</h2>
+                <form id="form-libro" class="space-y-4">
+                    <input type="hidden" id="libro-id">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-500 mb-1">Título del Libro</label>
+                        <input type="text" id="libro-titulo" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-500 mb-1">ISBN</label>
+                        <input type="text" id="libro-isbn" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-500 mb-1">Autor</label>
+                        <input type="text" id="libro-autor" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-500 mb-1">Cantidad Disponible</label>
+                        <input type="number" id="libro-cantidad" min="0" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button type="submit" class="w-full bg-[#D0BCFF] hover:bg-[#E8DEF8] text-[#381E72] p-2.5 rounded-xl font-semibold transition-colors border border-[#9A82DB]">Guardar Libro</button>
+                        <button type="button" id="btn-cancelar-libro" class="bg-[#F1EEF4] hover:bg-[#E6E1E9] text-slate-600 p-2.5 rounded-xl transition-colors">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- FORMULARIO: GESTIÓN DE PRÉSTAMOS -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-[#E8DEF8] border-t-8 border-t-[#E8DEF8]">
+                <h2 class="text-xl font-bold mb-4 text-[#4F378B]" id="titulo-form-prestamo">Registrar Préstamo</h2>
+                <form id="form-prestamo" class="space-y-4">
+                    <input type="hidden" id="prestamo-id">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-500 mb-1">Seleccionar Libro</label>
+                        <select id="prestamo-libro" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]"></select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-500 mb-1">Nombre del Estudiante</label>
+                        <input type="text" id="estudiante-nombre" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-500 mb-1">Documento de Identidad</label>
+                        <input type="text" id="estudiante-documento" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-500 mb-1">Correo Electrónico</label>
+                            <input type="email" id="estudiante-correo" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]" placeholder="ejemplo@correo.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-500 mb-1">Número de Celular</label>
+                            <input type="tel" id="estudiante-celular" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]" placeholder="3001234567">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-500 mb-1">Fecha de Préstamo</label>
+                        <input type="date" id="fecha-prestamo" required class="w-full p-2.5 bg-[#FAF9FC] border border-[#E8DEF8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D0BCFF]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-500 mb-1">Fecha Devolución Máxima (15 días)</label>
+                        <input type="date" id="fecha-maxima" readonly class="w-full p-2.5 border bg-[#F1EEF4] text-slate-400 rounded-xl cursor-not-allowed">
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button type="submit" class="w-full bg-[#E8DEF8] hover:bg-[#D0BCFF] text-[#381E72] p-2.5 rounded-xl font-semibold transition-colors border border-[#C6B3EC]">Confirmar Préstamo</button>
+                        <button type="button" id="btn-cancelar-prestamo" class="bg-[#F1EEF4] hover:bg-[#E6E1E9] text-slate-600 p-2.5 rounded-xl transition-colors">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= VENTANA MODAL (PANEL DE CONTROL) ================= -->
     <div id="modal-panel" class="fixed inset-0 bg-black bg-opacity-30 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm">
         <div class="bg-white rounded-2xl shadow-xl w-full max-w-5xl h-[85vh] flex flex-col m-4 transform scale-95 transition-transform duration-300 border border-[#E8DEF8]" id="modal-content">
             
             <div class="p-4 bg-[#381E72] text-[#E8DEF8] rounded-t-2xl flex justify-between items-center">
                 <h3 class="text-xl font-bold flex items-center gap-2">📊 Panel de Control General</h3>
-                <button onclick="cerrarModal()" class="text-[#D0BCFF] hover:text-white text-3xl font-light px-2">&times;</button>
+                <button id="btn-cerrar-modal-x" class="text-[#D0BCFF] hover:text-white text-3xl font-light px-2">&times;</button>
             </div>
 
             <div class="flex border-b bg-[#FAF9FC]">
-                <button onclick="cambiarPestaña('tab-reportes')" id="btn-tab-reportes" class="flex-1 py-3.5 font-semibold text-[#4F378B] border-b-2 border-b-[#4F378B] bg-white transition-all">📋 Resumen y Reportes</button>
-                <button onclick="cambiarPestaña('tab-inventario')" id="btn-tab-inventario" class="flex-1 py-3.5 font-semibold text-slate-400 hover:bg-[#FAF9FC] transition-all">📦 Inventario de Libros</button>
-                <button onclick="cambiarPestaña('tab-prestamos')" id="btn-tab-prestamos" class="flex-1 py-3.5 font-semibold text-slate-400 hover:bg-[#FAF9FC] transition-all">⏱️ Historial de Préstamos</button>
+                <button id="btn-tab-reportes" class="flex-1 py-3.5 font-semibold text-[#4F378B] border-b-2 border-b-[#4F378B] bg-white transition-all">📋 Resumen y Reportes</button>
+                <button id="btn-tab-inventario" class="flex-1 py-3.5 font-semibold text-slate-400 hover:bg-[#FAF9FC] transition-all">📦 Inventario de Libros</button>
+                <button id="btn-tab-prestamos" class="flex-1 py-3.5 font-semibold text-slate-400 hover:bg-[#FAF9FC] transition-all">⏱️ Historial de Préstamos</button>
             </div>
 
             <div class="p-6 flex-1 overflow-y-auto bg-[#FAF9FC]">
@@ -166,19 +203,23 @@
             </div>
 
             <div class="p-4 bg-white rounded-b-2xl border-t border-[#E8DEF8] flex justify-end">
-                <button onclick="cerrarModal()" class="bg-[#F1EEF4] hover:bg-[#E6E1E9] text-slate-700 font-semibold px-5 py-2 rounded-xl transition-colors">Cerrar Panel</button>
+                <button id="btn-cerrar-modal-btn" class="bg-[#F1EEF4] hover:bg-[#E6E1E9] text-slate-700 font-semibold px-5 py-2 rounded-xl transition-colors">Cerrar Panel</button>
             </div>
         </div>
     </div>
 
 
-    <!-- ================= BASE DE DATOS (FIREBASE DE TU PROYECTO) ================= -->
+    <!-- ================= LOGICA UNIFICADA EN MÓDULO (FIREBASE COMPLETO) ================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { 
             getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot 
         } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { 
+            getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
+        // Configuración de tu proyecto Firebase
         const firebaseConfig = {
             apiKey: "AIzaSyA9UQsVBHgpgDRxjIwxc_Xa3PpZkpND4ng",
             authDomain: "booky-2ebb8.firebaseapp.com",
@@ -191,23 +232,82 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
 
         let libros = [];
         let prestamos = [];
+        let unsubLibros = null;
+        let unsubPrestamos = null;
 
-        onSnapshot(collection(db, "libros"), (snapshot) => {
-            libros = [];
-            snapshot.forEach((doc) => { libros.push({ id: doc.id, ...doc.data() }); });
-            actualizarTodo();
+        // --- MANEJO DEL ESTADO DE AUTENTICACIÓN ---
+        onAuthStateChanged(auth, (user) => {
+            const loginScreen = document.getElementById('login-screen');
+            const appContent = document.getElementById('app-content');
+
+            if (user) {
+                // El usuario está autenticado, cambiar pantallas
+                loginScreen.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => loginScreen.classList.add('hidden'), 500);
+                appContent.classList.remove('hidden');
+
+                // Mostrar datos del usuario
+                document.getElementById('user-name').innerText = user.displayName;
+                if(user.photoURL) {
+                    const img = document.getElementById('user-photo');
+                    img.src = user.photoURL;
+                    img.classList.remove('hidden');
+                }
+
+                // Activar oyentes en tiempo real de Firestore
+                activarSincronizacion();
+            } else {
+                // El usuario no está autenticado, volver al login
+                loginScreen.classList.remove('hidden');
+                setTimeout(() => loginScreen.classList.remove('opacity-0', 'pointer-events-none'), 10);
+                appContent.classList.add('hidden');
+
+                // Apagar oyentes activos para evitar fugas de memoria o lecturas innecesarias
+                if(unsubLibros) unsubLibros();
+                if(unsubPrestamos) unsubPrestamos();
+            }
         });
 
-        onSnapshot(collection(db, "prestamos"), (snapshot) => {
-            prestamos = [];
-            snapshot.forEach((doc) => { prestamos.push({ id: doc.id, ...doc.data() }); });
-            actualizarTodo();
-        });
+        // --- FUNCIONES DE AUTENTICACIÓN ---
+        const loginConGoogle = async () => {
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (error) {
+                console.error("Error al autenticar:", error);
+                alert("Hubo un error al iniciar sesión con Google.");
+            }
+        };
 
-        window.guardarLibro = async (e) => {
+        const cerrarSesion = async () => {
+            try {
+                await signOut(auth);
+            } catch (error) {
+                console.error("Error al cerrar sesión:", error);
+            }
+        };
+
+        // --- OYENTES DE EN TIEMPO REAL FIRESTORE ---
+        function activarSincronizacion() {
+            unsubLibros = onSnapshot(collection(db, "libros"), (snapshot) => {
+                libros = [];
+                snapshot.forEach((doc) => { libros.push({ id: doc.id, ...doc.data() }); });
+                actualizarTodo();
+            });
+
+            unsubPrestamos = onSnapshot(collection(db, "prestamos"), (snapshot) => {
+                prestamos = [];
+                snapshot.forEach((doc) => { prestamos.push({ id: doc.id, ...doc.data() }); });
+                actualizarTodo();
+            });
+        }
+
+        // --- PROCESAMIENTO DE OPERACIONES ---
+        const guardarLibro = async (e) => {
             e.preventDefault();
             const id = document.getElementById('libro-id').value;
             const datosLibro = {
@@ -223,13 +323,13 @@
             } catch (error) { console.error(error); }
         };
 
-        window.eliminarLibro = async (id) => {
+        const eliminarLibro = async (id) => {
             if(confirm("¿Seguro que deseas eliminar este libro?")) {
                 try { await deleteDoc(doc(db, "libros", id)); } catch (e) { console.error(e); }
             }
         };
 
-        window.guardarPrestamo = async (e) => {
+        const guardarPrestamo = async (e) => {
             e.preventDefault();
             const id = document.getElementById('prestamo-id').value;
             const libroTitulo = document.getElementById('prestamo-libro').value;
@@ -257,13 +357,19 @@
                     await updateDoc(doc(db, "libros", libroAsociado.id), { cantidad: libroAsociado.cantidad - 1 });
                     await addDoc(collection(db, "prestamos"), datosPrestamo);
                 } else {
+                    const prestamoOriginal = prestamos.find(p => p.id === id);
+                    if (prestamoOriginal && prestamoOriginal.libro !== libroTitulo) {
+                        const libroOriginal = libros.find(l => l.titulo === prestamoOriginal.libro);
+                        if(libroOriginal) await updateDoc(doc(db, "libros", libroOriginal.id), { cantidad: libroOriginal.cantidad + 1 });
+                        if(libroAsociado) await updateDoc(doc(db, "libros", libroAsociado.id), { cantidad: libroAsociado.cantidad - 1 });
+                    }
                     await updateDoc(doc(db, "prestamos", id), datosPrestamo);
                 }
                 resetFormPrestamo();
             } catch (error) { console.error(error); }
         };
 
-        window.eliminarPrestamo = async (id) => {
+        const eliminarPrestamo = async (id) => {
             if(confirm("¿Dar por devuelto este préstamo?")) {
                 const prestamo = prestamos.find(p => p.id === id);
                 const libroAsociado = libros.find(l => l.titulo === prestamo.libro);
@@ -274,31 +380,7 @@
             }
         };
 
-        window.editarLibro = (id) => {
-            const libro = libros.find(l => l.id === id);
-            document.getElementById('libro-id').value = libro.id;
-            document.getElementById('libro-titulo').value = libro.titulo;
-            document.getElementById('libro-isbn').value = libro.isbn;
-            document.getElementById('libro-autor').value = libro.autor;
-            document.getElementById('libro-cantidad').value = libro.cantidad;
-            document.getElementById('titulo-form-libro').innerText = "📝 Editar Libro";
-            cerrarModal();
-        };
-
-        window.editarPrestamo = (id) => {
-            const p = prestamos.find(p => p.id === id);
-            document.getElementById('prestamo-id').value = p.id;
-            document.getElementById('prestamo-libro').value = p.libro;
-            document.getElementById('estudiante-nombre').value = p.estudiante;
-            document.getElementById('estudiante-documento').value = p.documento;
-            document.getElementById('estudiante-correo').value = p.correo || "";
-            document.getElementById('estudiante-celular').value = p.celular || "";
-            document.getElementById('fecha-prestamo').value = p.fechaPrestamo;
-            document.getElementById('fecha-maxima').value = p.fechaMaxima;
-            document.getElementById('titulo-form-prestamo').innerText = "📝 Editar Préstamo";
-            cerrarModal();
-        };
-
+        // --- RENDERIZADO Y REPORTES ---
         function actualizarTodo() {
             renderLibros();
             renderPrestamos();
@@ -310,17 +392,30 @@
             const tbody = document.getElementById('tabla-libros');
             tbody.innerHTML = libros.length === 0 ? `<tr><td colspan="5" class="p-4 text-center text-gray-400">No hay libros registrados.</td></tr>` : '';
             libros.forEach((libro) => {
-                tbody.innerHTML += `
-                    <tr class="hover:bg-[#FAF9FC] transition-colors">
-                        <td class="p-3 font-semibold text-slate-800">${libro.titulo}</td>
-                        <td class="p-3 text-sm text-slate-500">${libro.isbn}</td>
-                        <td class="p-3 text-sm text-slate-500">${libro.autor}</td>
-                        <td class="p-3 text-center font-bold text-lg ${libro.cantidad > 0 ? 'text-emerald-600':'text-rose-500'}">${libro.cantidad}</td>
-                        <td class="p-3 text-center space-x-3">
-                            <button onclick="editarLibro('${libro.id}')" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">Editar</button>
-                            <button onclick="eliminarLibro('${libro.id}')" class="text-rose-600 hover:text-rose-800 font-medium text-sm">Eliminar</button>
-                        </td>
-                    </tr>`;
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-[#FAF9FC] transition-colors";
+                tr.innerHTML = `
+                    <td class="p-3 font-semibold text-slate-800">${libro.titulo}</td>
+                    <td class="p-3 text-sm text-slate-500">${libro.isbn}</td>
+                    <td class="p-3 text-sm text-slate-500">${libro.autor}</td>
+                    <td class="p-3 text-center font-bold text-lg ${libro.cantidad > 0 ? 'text-emerald-600':'text-rose-500'}">${libro.cantidad}</td>
+                    <td class="p-3 text-center space-x-3">
+                        <button class="btn-editar-libro text-indigo-600 hover:text-indigo-800 font-medium text-sm">Editar</button>
+                        <button class="btn-eliminar-libro text-rose-600 hover:text-rose-800 font-medium text-sm">Eliminar</button>
+                    </td>`;
+                
+                tr.querySelector('.btn-editar-libro').addEventListener('click', () => {
+                    document.getElementById('libro-id').value = libro.id;
+                    document.getElementById('libro-titulo').value = libro.titulo;
+                    document.getElementById('libro-isbn').value = libro.isbn;
+                    document.getElementById('libro-autor').value = libro.autor;
+                    document.getElementById('libro-cantidad').value = libro.cantidad;
+                    document.getElementById('titulo-form-libro').innerText = "📝 Editar Libro";
+                    cerrarModal();
+                });
+
+                tr.querySelector('.btn-eliminar-libro').addEventListener('click', () => eliminarLibro(libro.id));
+                tbody.appendChild(tr);
             });
         }
 
@@ -335,23 +430,39 @@
                     ? `<span class="bg-[#FFDAD7] text-[#410002] text-xs px-2.5 py-1 rounded-lg font-bold uppercase tracking-wider">Atrasado</span>`
                     : `<span class="bg-[#E6F4EA] text-[#137333] text-xs px-2.5 py-1 rounded-lg font-bold uppercase tracking-wider">Activo</span>`;
 
-                tbody.innerHTML += `
-                    <tr class="hover:bg-[#FAF9FC] transition-colors">
-                        <td class="p-3">
-                            <div class="font-semibold text-slate-800">${p.estudiante}</div>
-                            <div class="text-xs text-slate-400 font-medium">Doc: ${p.documento}</div>
-                            <div class="text-xs text-indigo-500 mt-1 font-medium">📧 ${p.correo || '---'}</div>
-                            <div class="text-xs text-slate-500 font-medium">📞 ${p.celular || '---'}</div>
-                        </td>
-                        <td class="p-3 text-slate-700 font-medium">${p.libro}</td>
-                        <td class="p-3 text-center text-sm text-slate-500">${p.fechaPrestamo}</td>
-                        <td class="p-3 text-center text-sm font-semibold text-slate-700">${p.fechaMaxima}</td>
-                        <td class="p-3 text-center">${badgeEstado}</td>
-                        <td class="p-3 text-center space-x-3">
-                            <button onclick="editarPrestamo('${p.id}')" class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">Editar</button>
-                            <button onclick="eliminarPrestamo('${p.id}')" class="text-emerald-600 hover:text-emerald-700 font-medium text-sm">Devolver</button>
-                        </td>
-                    </tr>`;
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-[#FAF9FC] transition-colors";
+                tr.innerHTML = `
+                    <td class="p-3">
+                        <div class="font-semibold text-slate-800">${p.estudiante}</div>
+                        <div class="text-xs text-slate-400 font-medium">Doc: ${p.documento}</div>
+                        <div class="text-xs text-indigo-500 mt-1 font-medium">📧 ${p.correo || '---'}</div>
+                        <div class="text-xs text-slate-500 font-medium">📞 ${p.celular || '---'}</div>
+                    </td>
+                    <td class="p-3 text-slate-700 font-medium">${p.libro}</td>
+                    <td class="p-3 text-center text-sm text-slate-500">${p.fechaPrestamo}</td>
+                    <td class="p-3 text-center text-sm font-semibold text-slate-700">${p.fechaMaxima}</td>
+                    <td class="p-3 text-center">${badgeEstado}</td>
+                    <td class="p-3 text-center space-x-3">
+                        <button class="btn-editar-prestamo text-indigo-600 hover:text-indigo-800 font-medium text-sm">Editar</button>
+                        <button class="btn-devolver-prestamo text-emerald-600 hover:text-emerald-700 font-medium text-sm">Devolver</button>
+                    </td>`;
+
+                tr.querySelector('.btn-editar-prestamo').addEventListener('click', () => {
+                    document.getElementById('prestamo-id').value = p.id;
+                    document.getElementById('prestamo-libro').value = p.libro;
+                    document.getElementById('estudiante-nombre').value = p.estudiante;
+                    document.getElementById('estudiante-documento').value = p.documento;
+                    document.getElementById('estudiante-correo').value = p.correo || "";
+                    document.getElementById('estudiante-celular').value = p.celular || "";
+                    document.getElementById('fecha-prestamo').value = p.fechaPrestamo;
+                    document.getElementById('fecha-maxima').value = p.fechaMaxima;
+                    document.getElementById('titulo-form-prestamo').innerText = "📝 Editar Préstamo";
+                    cerrarModal();
+                });
+
+                tr.querySelector('.btn-devolver-prestamo').addEventListener('click', () => eliminarPrestamo(p.id));
+                tbody.appendChild(tr);
             });
         }
 
@@ -373,10 +484,8 @@
             document.getElementById('total-activos').innerText = totalActivos;
             document.getElementById('total-atrasados').innerText = totalAtrasados;
         }
-    </script>
 
-    <!-- UI SCRIPTS -->
-    <script>
+        // --- MANEJO DE INTERFAZ DE USUARIO (UI) ---
         document.getElementById('fecha-prestamo').valueAsDate = new Date();
         
         function calcularFechaMaxima() {
@@ -425,6 +534,25 @@
             document.getElementById('fecha-prestamo').valueAsDate = new Date();
             calcularFechaMaxima();
         }
+
+        // --- ASIGNACIÓN DE EVENT LISTENERS ---
+        document.getElementById('btn-login-google').addEventListener('click', loginConGoogle);
+        document.getElementById('btn-logout').addEventListener('click', cerrarSesion);
+
+        document.getElementById('form-libro').addEventListener('submit', guardarLibro);
+        document.getElementById('form-prestamo').addEventListener('submit', guardarPrestamo);
+        document.getElementById('fecha-prestamo').addEventListener('change', calcularFechaMaxima);
+        
+        document.getElementById('btn-abrir-modal').addEventListener('click', abrirModal);
+        document.getElementById('btn-cerrar-modal-x').addEventListener('click', cerrarModal);
+        document.getElementById('btn-cerrar-modal-btn').addEventListener('click', cerrarModal);
+
+        document.getElementById('btn-cancelar-libro').addEventListener('click', resetFormLibro);
+        document.getElementById('btn-cancelar-prestamo').addEventListener('click', resetFormPrestamo);
+
+        document.getElementById('btn-tab-reportes').addEventListener('click', () => cambiarPestaña('tab-reportes'));
+        document.getElementById('btn-tab-inventario').addEventListener('click', () => cambiarPestaña('tab-inventario'));
+        document.getElementById('btn-tab-prestamos').addEventListener('click', () => cambiarPestaña('tab-prestamos'));
     </script>
 </body>
 </html>
